@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0f1720">
+<title>Secure Nights</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <h1>Secure Nights</h1>
+  <p class="tag">A calm plan for tonight.</p>
+</header>
+
+<section class="notice" aria-label="What this app is and is not">
+  <p><strong>Please read:</strong> Secure Nights does not track you. It does not book or guarantee any parking spot. It is not affiliated with 211 or any program it links to. It helps you plan; it cannot promise a safe night.</p>
+  <p>Everything you type stays on this phone.</p>
+</section>
+
+<nav aria-label="Sections">
+  <button data-tab="plan" aria-selected="true">Tonight</button>
+  <button data-tab="safer" aria-selected="false">Safer night</button>
+  <button data-tab="help" aria-selected="false">Find help</button>
+</nav>
+
+<main>
+  <section id="plan">
+    <h2>Tonight&rsquo;s plan</h2>
+    <label for="place">Where I will park (only you see this)</label>
+    <input id="place" type="text" maxlength="300" autocomplete="off">
+    <div class="row">
+      <div><label for="arrive">Arrive</label><input id="arrive" type="time"></div>
+      <div><label for="leave">Leave</label><input id="leave" type="time"></div>
+    </div>
+    <h3>Before I sleep</h3>
+    <ul id="checklist"></ul>
+    <p id="progress" role="status"></p>
+    <button id="clear" class="quiet">Clear my plan from this phone</button>
+  </section>
+
+  <section id="safer" hidden>
+    <h2>A safer night</h2>
+    <ul id="safer-list"></ul>
+  </section>
+
+  <section id="help" hidden>
+    <h2>Find help</h2>
+    <p>These open outside this app. Secure Nights has no list of parking spots and makes no promises about them.</p>
+    <ul id="links"></ul>
+  </section>
+</main>
+
+<script src="sentry.js"></script>
+<script src="logic.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
